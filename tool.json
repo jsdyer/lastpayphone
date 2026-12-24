@@ -1,16 +1,26 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "lastpayphone",
+  "title": "Last Payphone",
+  "description": "For every 100 payphones in 2013, how many did the big phone companies report in 2025? Make a guess, then play the timeline.",
+  "category": "explorers",
+  "tags": [
+    "CRTC",
+    "telephone",
+    "booth",
+    "coins",
+    "Bell",
+    "wireline",
+    "TTY",
+    "payphones",
+    "telecom"
+  ],
+  "icon": "radio-tower",
+  "url": "/lastpayphone/",
+  "source": "https://github.com/jsdyer/lastpayphone",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "CRTC wireline tables report equipment and revenue for large incumbent providers, 2013–2025."
   }
 }

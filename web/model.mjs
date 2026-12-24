@@ -1,7 +1,6 @@
-// Keep transformations separate from the DOM so they can be tested directly.
-export function cleanLines(text) {
-  if (typeof text !== 'string') throw new TypeError('Expected text');
-  const lines = text.split(/\r\n|\r|\n/).map(line => line.trim()).filter(Boolean);
-  const unique = [...new Set(lines)];
-  return { text: unique.join('\n'), count: unique.length, removed: lines.length - unique.length };
+export const ratio = (value, start) => Math.round((value * 100) / start);
+export function wall(rows, year, mode) {
+  const row = rows.find((r) => r[0] === year);
+  const key = mode === "count" ? 1 : 5;
+  return { row, value: row[key], lit: ratio(row[key], rows[0][key]), key };
 }
