@@ -13,6 +13,16 @@ class Editions(unittest.TestCase):
         with self.assertRaises(ValueError):
             archive.authenticate(blobs[0][:-1], archive.CONFIG["sources"][0])
 
+    def test_expand_game_and_reject_unsolvable_questions(self):
+        marks = archive.CONFIG["thresholds"]
+        marks.append(12)
+        self.addCleanup(marks.pop)
+        blobs = archive.read_inputs(False)
+        self.assertIn(12, json.loads(archive.generate(blobs)["series.json"])["thresholds"])
+        marks[-1] = 8
+        with self.assertRaises(ValueError):
+            archive.generate(blobs)
+
     def test_more_presets(self):
         values = archive.CONFIG["presets"]
         values.append(["One more", values[-1][1]])

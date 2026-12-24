@@ -62,6 +62,7 @@ export function historyBars(
     const bar = el("i", null, b);
     bar.style.height = (v == null ? 0 : Math.max(1, (v / max) * 88)) + "px";
     b.append(String(y).slice(2, 4));
+    el("span", format(v), b, "reading");
     if (focus && current === y) b.focus({ preventScroll: true });
   });
 }
@@ -142,7 +143,7 @@ export async function open(start) {
       if (!location.hash || location.hash.includes("=")) location.reload();
     });
     $("workspace").hidden = false;
-    start(data.rows);
+    start(data);
     $("status").hidden = true;
   } catch (e) {
     put(

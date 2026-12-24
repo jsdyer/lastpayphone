@@ -98,6 +98,12 @@ def transform(parts):
 def generate(parts):
     data = transform(parts)
     ensure(len(data) > 1 and all(len(r) == len(data[0]) for r in data))
+    rates = [Decimal(str(r[2])) * 10 for r in data[1:]]
+    ensure(all(n == int(n) and n >= 0 for n in rates))
+    marks = CONFIG["thresholds"]
+    ensure(type(CONFIG["interval_ms"]) is int and CONFIG["interval_ms"] >= 300)
+    ensure(marks and len(set(marks)) == len(marks))
+    ensure(all(type(m) is int and min(rates) < m <= rates[0] for m in marks))
     dest = io.StringIO()
     csv.writer(dest, lineterminator="\n").writerows(data)
     series = {
@@ -105,6 +111,8 @@ def generate(parts):
         "rows": data[1:],
         "checked": CONFIG["checked"],
         "presets": CONFIG["presets"],
+        "thresholds": CONFIG["thresholds"],
+        "interval_ms": CONFIG["interval_ms"],
     }
     return {
         "series.json": json.dumps(series, ensure_ascii=False, separators=(",", ":"))

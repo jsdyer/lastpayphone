@@ -1,7 +1,7 @@
 {
   "id": "lastpayphone",
   "title": "Last Payphone",
-  "description": "For every 100 payphones in 2013, how many did the big phone companies report in 2025? Make a guess, then play the timeline.",
+  "description": "How fast did payphones disappear? Play the timeline or guess the year.",
   "category": "explorers",
   "tags": [
     "CRTC",
@@ -12,7 +12,11 @@
     "wireline",
     "TTY",
     "payphones",
-    "telecom"
+    "telecom",
+    "households",
+    "payphone density",
+    "quiz",
+    "phone booth"
   ],
   "icon": "radio-tower",
   "url": "/lastpayphone/",
